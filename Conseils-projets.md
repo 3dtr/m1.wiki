@@ -1,4 +1,61 @@
 Conseils sur vos projets
+
+# Nomenclature
+## Variables
+### Globalement
+Utilisation du camelCase: première lettres en minuscule, toutes les premières lettres des prochains mots en majuscule.<br>
+_ex. isDone, hasPlayerEntered, isGameOver_
+
+Interdiction d'utiliser des variable à 1 lettre, sauf pour des variables locales à des boucles.
+L'idée est qu'en lisant le nom de votre variable, je dois comprendre ce qu'elle contient.
+la variable x, peut être:
+* une position sur l'axe x
+* une rotation autour de l'axe x
+* simplement une variable inconnue x
+* ou peut-être que tous les 3 selon la ou je suis dans le code x)
+
+Je ne sais pas, donc je ne peux pas comprendre le code si je ne tombe pas juste sur la ligne qui attribue une valeur à `x`.
+l'exception a cette règle est bien sûr si `x` est une variable d'un type ou on comprend son usage;
+ex. `position.x` => aucun doute sur ce que le `x` signifie dans le cadre d'un `Vector3`
+
+### Booléens
+Les variables de type booléen doivent être nommées pour établir le fait, et ne pas être un verbe.
+utiliser isGameOver plutot que gameOver
+utiliser isFinished plutot que finished ou finish 
+
+Les verbes sont réservés aux Méthodes.
+D'ailleurs les méthodes qui retournent un booléen doivent poser la question.
+ex. IsGameOver() ou IsFinished() -> comme vous pouvez le remarquer le nom est souvent identique à celui qu'on donnerait à une variable.
+
+## Méthodes
+- Utilisez exclusivement des verbes
+- Une méthode ne peut pas poser une question (et donc retourner une valeur) et être un ordre (effectuer une modification)
+Et le nom de la méthode doit refléter cette différence. Ne pas avoir une méthode qui semble poser une question, mais en fait execute un ordre ou fait les 2.
+
+- Pour l'utilisation de booléen dans une condition il est inutile de faire des `== false` ou `== true`
+`if(IsGameOver()==false)`
+devrait s'écrire
+`if(!IsGameOver()) ` --> le point d'exclamation inverse la valeur du booléen, il mets donc un NOT devant notre variable
+
+`if(isGameOver==true)`
+devrait s'écrire
+`if(isGameOver)`
+
+si vos variables et méthodes sont bien nommés, c'est tout simplement plus logique à la lecture et désencombre votre code.
+
+- Une méthode s'appelant `GetXXXX` retourne toujours une valeur, elle ne peut donc pas avoir de type de retour `void`.
+- Une méthode s'appelant `SetXXXX` peut exceptionnellement retourner une valeur, à savoir:
+> un booléen pour indiquer que l'opération est réussie.
+```csharp
+private bool SetValue(int newValue)
+{
+    bool succeeded = false;
+    ...
+    return succeeded;
+}
+```
+
+
 # Remarques générales
 ## GetComponent
 - Évitez de faire un `GetComponent` et tout de suite appeler une méthode ou variable dessus. 
@@ -54,7 +111,7 @@ L'idéal étant de n'avoir aucune variable public.
 Préférez passer par une méthode public de la classe, qui elle modifiera sa variable interne.
 Cela vous offrira un meilleur controle de qui modifie des variables et rejoint l'idée de la boite noir, où une classe externe ne devrait pas voir la tambouille interne d'une autre classe.
 
-### Incrustations
+## Incrustations
 - Conseil: (mais c'est un sujet controversé) si vous avez une condition qui englobe tout le contenu de votre méthode ex:
 ```csharp
 void ShowScores()
@@ -76,55 +133,6 @@ void ShowScores()
 ```
 Cela évitera d'avoir tout votre code emboité dans un niveau d'accolades supplémentaires.
 
-## Nomenclature
-### Variables
-Interdiction d'utiliser des variable à 1 lettre, sauf pour des variables locales à des boucles.
-L'idée est qu'en lisant le nom de votre variable, je dois comprendre ce qu'elle contient.
-la variable x, peut être:
-* une position sur l'axe x
-* une rotation autour de l'axe x
-* simplement une variable inconnue x
-* ou peut-être que tous les 3 selon la ou je suis dans le code x)
-
-Je ne sais pas, donc je ne peux pas comprendre le code si je ne tombe pas juste sur la ligne qui attribue une valeur à `x`.
-l'exception a cette règle est bien sûr si `x` est une variable d'un type ou on comprend son usage;
-ex. `position.x` => aucun doute sur ce que le `x` signifie dans le cadre d'un `Vector3`
-
-**Booléens**
-Les variables de type booléen doivent être nommées pour établir le fait, et ne pas être un verbe.
-utiliser isGameOver plutot que gameOver
-utiliser isFinished plutot que finished ou finish 
-
-Les verbes sont réservés aux Méthodes.
-D'ailleurs les méthodes qui retournent un booléen doivent poser la question.
-ex. IsGameOver() ou IsFinished() -> comme vous pouvez le remarquer le nom est souvent identique à celui qu'on donnerait à une variable.
-
-### Méthodes
-- Une méthode ne peut pas poser une question (et donc retourner une valeur) et être un ordre (effectuer une modification)
-Et le nom de la méthode doit refléter cette différence. Ne pas avoir une méthode qui semble poser une question, mais en fait execute un ordre ou fait les 2.
-
-- Pour l'utilisation de booléen dans une condition il est inutile de faire des `== false` ou `== true`
-`if(IsGameOver()==false)`
-devrait s'écrire
-`if(!IsGameOver()) ` --> le point d'exclamation inverse la valeur du booléen, il mets donc un NOT devant notre variable
-
-`if(isGameOver==true)`
-devrait s'écrire
-`if(isGameOver)`
-
-si vos variables et méthodes sont bien nommés, c'est tout simplement plus logique à la lecture et désencombre votre code.
-
-- Une méthode s'appelant `GetXXXX` retourne toujours une valeur, elle ne peut donc pas avoir de type de retour `void`.
-- Une méthode s'appelant `SetXXXX` peut exceptionnellement retourner une valeur, à savoir:
-> un booléen pour indiquer que l'opération est réussie.
-```csharp
-private bool SetValue(int newValue)
-{
-    bool succeeded = false;
-    ...
-    return succeeded;
-}
-```
 
 
 
