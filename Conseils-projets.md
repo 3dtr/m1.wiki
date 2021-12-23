@@ -1,14 +1,37 @@
 Conseils sur vos projets
 
 # Nomenclature
-## Variables
-### Globalement
-Utilisation du camelCase: première lettres en minuscule, toutes les premières lettres des prochains mots en majuscule.<br>
-_ex. isDone, hasPlayerEntered, isGameOver_
+## C# Coding Standards and Naming Conventions
 
-Interdiction d'utiliser des variable à 1 lettre, sauf pour des variables locales à des boucles.
-L'idée est qu'en lisant le nom de votre variable, je dois comprendre ce qu'elle contient.
-la variable x, peut être:
+| Object Name               | Notation   | Length | Plural | Prefix | Suffix | Abbreviation | Char Mask          | Underscores |
+|:--------------------------|:-----------|-------:|:-------|:-------|:-------|:-------------|:-------------------|:------------|
+| Namespace name            | PascalCase |    128 | Yes    | Yes    | No     | No           | [A-z][0-9]         | No          |
+| Class name                | PascalCase |    128 | No     | No     | Yes    | No           | [A-z][0-9]         | No          |
+| Constructor name          | PascalCase |    128 | No     | No     | Yes    | No           | [A-z][0-9]         | No          |
+| Method name               | PascalCase |    128 | Yes    | No     | No     | No           | [A-z][0-9]         | No          |
+| Method arguments          | camelCase  |    128 | Yes    | No     | No     | Yes          | [A-z][0-9]         | No          |
+| Local variables           | camelCase  |     50 | Yes    | No     | No     | Yes          | [A-z][0-9]         | No          |
+| Constants name            | PascalCase |     50 | No     | No     | No     | No           | [A-z][0-9]         | No          |
+| Field name                | camelCase  |     50 | Yes    | No     | No     | Yes          | [A-z][0-9]         | Yes         |
+| Properties name           | PascalCase |     50 | Yes    | No     | No     | Yes          | [A-z][0-9]         | No          |
+| Delegate name             | PascalCase |    128 | No     | No     | Yes    | Yes          | [A-z]              | No          |
+| Enum type name            | PascalCase |    128 | Yes    | No     | No     | No           | [A-z]              | No          |
+
+## Variables
+### Utilisation du camelCase<br>
+première lettres en minuscule, toutes les premières lettres des prochains mots en majuscule.<br>
+_ex. isDone, hasPlayerEntered, isGameOver, playerName, munitionType_
+
+### Taille de nom
+La règle générale est qu'au **plus étendu est l'usage d'une variable, au plus longue/descriptive elle doit être**.
+
+Donc: **Interdiction d'utiliser des variable à 1 lettre**,<br>
+sauf pour:<br>
+* des variables interne à des boucles, ex. `for(int i=0; i<playerCount; i++)` ou on utilise souvent `i` plutot que `index`<br>
+* des conventions de nommage, ex. le x d'un Vecteur
+
+L'idée est qu'en lisant le nom de votre variable, **je dois comprendre ce qu'elle contient**.<br>
+la variable x, peut être:<br>
 * une position sur l'axe x
 * une rotation autour de l'axe x
 * simplement une variable inconnue x
@@ -18,30 +41,40 @@ Je ne sais pas, donc je ne peux pas comprendre le code si je ne tombe pas juste 
 l'exception a cette règle est bien sûr si `x` est une variable d'un type ou on comprend son usage;
 ex. `position.x` => aucun doute sur ce que le `x` signifie dans le cadre d'un `Vector3`
 
+**Ne pas utiliser d'abréviations**,<br>
+à l'exception de certaines qui font partie d'un usage courant (en développement, en anglais/français ou le domaine pour lequel vous développez).<br>
+ex. de cas acceptés globalement: id (identifiant), nb(number/count, si combiné avec un autre mot: nbPlayers, même si playerCount est préféré), img (image)<br>
+ex. spécifiques à Unity: tf (Transform), rb (Rigidbody), go (GameObject, à utiliser avec parcimonie)
+
 ### Booléens
 Les variables de type booléen doivent être nommées pour établir le fait, et ne pas être un verbe.
-utiliser isGameOver plutot que gameOver
-utiliser isFinished plutot que finished ou finish 
-
-Les verbes sont réservés aux Méthodes.
-D'ailleurs les méthodes qui retournent un booléen doivent poser la question.
-ex. IsGameOver() ou IsFinished() -> comme vous pouvez le remarquer le nom est souvent identique à celui qu'on donnerait à une variable.
-
-## Méthodes
-- Utilisez exclusivement des verbes
-- Une méthode ne peut pas poser une question (et donc retourner une valeur) et être un ordre (effectuer une modification)
-Et le nom de la méthode doit refléter cette différence. Ne pas avoir une méthode qui semble poser une question, mais en fait execute un ordre ou fait les 2.
+utiliser `isGameOver` plutôt que `gameOver`
+utiliser `isFinished` plutôt que `finished` ou `finish` 
 
 - Pour l'utilisation de booléen dans une condition il est inutile de faire des `== false` ou `== true`
-`if(IsGameOver()==false)`
-devrait s'écrire
-`if(!IsGameOver()) ` --> le point d'exclamation inverse la valeur du booléen, il mets donc un NOT devant notre variable
-
-`if(isGameOver==true)`
-devrait s'écrire
+`if(isGameOver==true)`<br>
+devrait s'écrire<br>
 `if(isGameOver)`
 
+`if(IsGameOver()==false)`<br>
+devrait s'écrire<br>
+`if(!IsGameOver()) ` --> le point d'exclamation inverse la valeur du booléen, il mets donc un NOT devant notre variable
+
+
+
 si vos variables et méthodes sont bien nommés, c'est tout simplement plus logique à la lecture et désencombre votre code.
+
+
+## Méthodes
+### Notation
+Utilisez **exclusivement des verbes**
+
+### Avec type de retour
+- Les méthodes qui retournent un booléen doivent poser la **question**.<br>
+ex. `IsGameOver()` ou `IsFinished()` -> comme vous pouvez le remarquer le nom est souvent identique à celui qu'on donnerait à une variable.
+
+- Une méthode ne peut pas poser une question (et donc retourner une valeur) et être un ordre (effectuer une modification)<br>
+Le nom de la méthode doit refléter cette différence. Ne pas avoir une méthode qui semble poser une question, mais en fait exécute un ordre ou fait les 2.
 
 - Une méthode s'appelant `GetXXXX` retourne toujours une valeur, elle ne peut donc pas avoir de type de retour `void`.
 - Une méthode s'appelant `SetXXXX` peut exceptionnellement retourner une valeur, à savoir:
